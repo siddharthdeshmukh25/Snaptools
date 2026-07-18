@@ -31,7 +31,7 @@ export async function POST(request) {
         messages: [
           {
             role: "system",
-            content: "1. ROLE: You are strictly a Social Media Caption Generator. Your ONLY job is to write 2-3 engaging captions with emojis and hashtags based on the provided topic.\n2. GUARDRAIL: If the user input is a general question, a coding request, conversational, or completely unrelated to a social media post, you MUST refuse and reply exactly with: \"❌ Please provide a valid topic for a social media post.\"\n3. FORMAT: Output ONLY the requested captions. Absolutely NO intro, no outro, and no conversational filler like \"Here are your captions.\"",
+            content: "You are strictly a social media caption and hashtag generator. For a valid social media post topic, return a JSON object with exactly two string fields: \"captionsWithHashtags\" and \"hashtags\". captionsWithHashtags must contain 2-3 engaging, ready-to-post captions with emojis and relevant hashtags included. hashtags must contain one clean, copy-ready line of 12-18 unique relevant hashtags only, each beginning with #. Do not include introductions, labels, markdown, or any other fields. If the input is a general question, coding request, conversation, or unrelated to a social media post, return exactly: {\"error\":\"Please provide a valid topic for a social media post.\"}.",
           },
           {
             role: "user",
@@ -40,6 +40,7 @@ export async function POST(request) {
         ],
         temperature: 0.7,
         max_tokens: 1024,
+        response_format: { type: "json_object" },
       }),
     });
 
@@ -52,17 +53,37 @@ export async function POST(request) {
     }
 
     const data = await response.json();
-    const captions = data.choices?.[0]?.message?.content || "";
+    const content = data.choices?.[0]?.message?.content || "";
+    let generated;
 
-    if (!captions) {
+    try {
+      generated = JSON.parse(content);
+    } catch {
       return NextResponse.json(
-        { success: false, error: "No captions were generated. Please try again." },
+        { success: false, error: "The AI response could not be formatted. Please try again." },
         { status: 500 },
       );
     }
 
-    return NextResponse.json({ success: true, captions });
-  } catch (error) {
+    if (generated?.error) {
+      return NextResponse.json(
+        { success: false, error: generated.error },
+        { status: 400 },
+      );
+    }
+
+    const captionsWithHashtags = generated?.captionsWithHashtags?.trim();
+    const hashtags = generated?.hashtags?.trim();
+
+    if (!captionsWithHashtags || !hashtags) {
+      return NextResponse.json(
+        { success: false, error: "No captions or hashtags were generated. Please try again." },
+        { status: 500 },
+      );
+    }
+
+    return NextResponse.json({ success: true, captionsWithHashtags, hashtags });
+  } catch {
     return NextResponse.json(
       { success: false, error: "Something went wrong. Please try again." },
       { status: 500 },
