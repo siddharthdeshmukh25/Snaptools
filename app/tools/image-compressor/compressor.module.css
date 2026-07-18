@@ -1,0 +1,60 @@
+:global(.siteShell:has(.page) footer) { display: none; }
+.page { min-height: calc(100vh - 76px); padding: 3rem 1rem; background: #f8fafc; }
+.container { max-width: 700px; margin: 0 auto; }
+.card { background: #ffffff; border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+.card h1 { margin: 0 0 0.75rem 0; color: #1e293b; font-size: 2rem; font-weight: 700; letter-spacing: -0.025em; }
+.subtitle { margin: 0 0 2rem 0; color: #64748b; font-size: 1rem; line-height: 1.6; }
+.uploadBox { margin-bottom: 2rem; }
+.inputField { display: block; width: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 1rem; background: #ffffff; color: #1e293b; transition: all 0.2s ease; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.inputField:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+.inputField[type="file"] { display: none; }
+.uploadLabel { display: block; padding: 2.5rem; border: 2px dashed #cbd5e1; border-radius: 12px; text-align: center; cursor: pointer; color: #64748b; font-size: 1rem; transition: all 0.2s ease; font-weight: 500; }
+.uploadLabel:hover { border-color: #3b82f6; color: #3b82f6; background: #f8fafc; }
+.errorMessage { padding: 1rem; background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; color: #dc2626; font-size: 0.95rem; margin-bottom: 1.5rem; }
+.imageInfo { display: flex; flex-direction: column; gap: 1.5rem; }
+.previewContainer { display: flex; justify-content: center; padding: 1rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; }
+.previewImage { max-height: 200px; max-width: 100%; border-radius: 8px; object-fit: contain; }
+.infoItem { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; }
+.label { font-weight: 600; color: #64748b; font-size: 0.9rem; }
+.value { font-weight: 700; color: #1e293b; font-size: 1rem; }
+.success { color: #059669; }
+.targetInput { display: flex; flex-direction: column; gap: 0.75rem; }
+.sliderHeader { display: flex; justify-content: space-between; align-items: center; }
+.inputContainer { display: flex; align-items: center; gap: 0.5rem; }
+.numberInput { width: 100px; padding: 0.5rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 1rem; font-weight: 600; color: #1e293b; background: #ffffff; transition: all 0.2s ease; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.numberInput:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+.inputUnit { font-weight: 600; color: #64748b; font-size: 0.9rem; }
+.rangeSlider { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 4px; background: #e2e8f0; outline: none; transition: background 0.2s ease; }
+.rangeSlider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); cursor: pointer; box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.rangeSlider::-webkit-slider-thumb:hover { transform: scale(1.1); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5); }
+.rangeSlider::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); cursor: pointer; border: none; box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.rangeSlider::-moz-range-thumb:hover { transform: scale(1.1); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5); }
+.rangeSlider::-moz-range-track { width: 100%; height: 8px; border-radius: 4px; background: #e2e8f0; }
+.rangeSlider:focus { outline: none; }
+.rangeSlider:focus::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2); }
+.rangeSlider:focus::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2); }
+.qualityGood { font-size: 0.85rem; color: #059669; font-weight: 600; margin-top: 0.5rem; }
+.qualityMedium { font-size: 0.85rem; color: #f59e0b; font-weight: 600; margin-top: 0.5rem; }
+.qualityWarning { font-size: 0.85rem; color: #dc2626; font-weight: 600; margin-top: 0.5rem; }
+.btnPrimary { padding: 1rem 1.5rem; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.btnPrimary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); }
+.btnPrimary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btnSecondary { padding: 1rem 1.5rem; background: white; color: #1e293b; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.btnSecondary:hover { border-color: #3b82f6; color: #3b82f6; background: #f8fafc; }
+.resultSection { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0; }
+.sizeNote { font-size: 0.8rem; color: #64748b; margin: 1rem 0 1.5rem 0; font-style: italic; padding: 0 0.5rem; }
+.buttonGroup { display: flex; gap: 1rem; margin-top: 1.5rem; }
+.buttonGroup button { flex: 1; }
+
+.contentSection { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #e2e8f0; }
+.sectionTitle { margin: 0 0 1.5rem 0; color: #1e293b; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em; }
+.sectionText { margin: 0 0 1.25rem 0; color: #64748b; font-size: 1rem; line-height: 1.7; }
+.sectionText strong { color: #1e293b; font-weight: 600; }
+.subsectionTitle { margin: 2rem 0 1rem 0; color: #1e293b; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
+.formatList { margin: 0 0 2rem 0; padding-left: 1.5rem; color: #64748b; font-size: 1rem; }
+.formatList li { margin-bottom: 0.75rem; line-height: 1.6; }
+.stepsList { margin: 0 0 2rem 0; padding-left: 1.5rem; color: #64748b; font-size: 1rem; }
+.stepsList li { margin-bottom: 1rem; line-height: 1.7; }
+.faqItem { margin-bottom: 1.5rem; padding: 1.5rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; }
+.faqQuestion { margin: 0 0 0.75rem 0; color: #1e293b; font-size: 1rem; font-weight: 600; }
+.faqAnswer { margin: 0; color: #64748b; font-size: 0.95rem; line-height: 1.6; }

@@ -1,0 +1,81 @@
+:global(.siteShell:has(.page) footer) { display: none; }
+.page { min-height: calc(100vh - 76px); padding: 1.6rem 2rem 1.4rem; background: #fff; }
+.container { width: min(100%, 980px); margin: 0 auto; }
+.breadcrumb { display: flex; align-items: center; gap: .6rem; color: #7a869a; font-size: .78rem; }
+.breadcrumb a { color: #66758d; text-decoration: none; }
+.breadcrumb a:hover { color: #315ff4; }
+.breadcrumb b { color: #315ff4; font-weight: 650; }
+.intro { margin: 1.65rem 0 1.35rem; }
+.intro p { margin: 0 0 .5rem; color: #626cf6; font-size: .69rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.intro h1 { margin: 0; color: #111b32; font-size: clamp(1.9rem, 3.4vw, 2.65rem); letter-spacing: -.055em; line-height: 1.1; }
+.intro span { display: block; margin-top: .65rem; color: #66758d; font-size: .98rem; }
+.card { background: #ffffff; border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+.card h1 { margin: 0 0 0.75rem 0; color: #1e293b; font-size: 2rem; font-weight: 700; letter-spacing: -0.025em; }
+.subtitle { margin: 0 0 2rem 0; color: #64748b; font-size: 1rem; line-height: 1.6; }
+.tool { display: grid; gap: .65rem; }
+.tool > label { color: #26344d; font-size: .82rem; font-weight: 750; }
+.textarea { width: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 1rem; background: #ffffff; color: #1e293b; transition: all 0.2s ease; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; resize: vertical; min-height: 100px; }
+.textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+.textarea::placeholder { color: #9aa6b9; }
+.generateButton { min-height: 52px; margin-top: .25rem; border: 0; border-radius: 9px; color: #fff; background: linear-gradient(105deg, #2564f2 0%, #6546ef 100%); box-shadow: 0 8px 18px #385bef2b; font-size: .9rem; font-weight: 750; cursor: pointer; }
+.generateButton:hover { filter: brightness(1.03); }
+.generateButton:disabled { cursor: wait; opacity: .72; }
+.error { margin: .8rem 0 0; padding: .7rem .9rem; border: 1px solid #ffd7d2; border-radius: 8px; color: #b42318; background: #fff7f6; font-size: .82rem; }
+.result { margin-top: 1.15rem; padding: 1.1rem 1.2rem; border: 1px solid #e0e6ef; border-radius: 11px; background: #fafbfc; transition: border-color .2s ease, background .2s ease; }
+.result.success { border-color: #bce9ce; background: #f8fffa; }
+.resultHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.result h2 { margin: 0; color: #24314a; font-size: .93rem; }
+.result p { margin: .25rem 0 0; color: #738198; font-size: .78rem; }
+.successState { padding: .28rem .55rem; border-radius: 99px; color: #078447; background: #e9fbf0; font-size: .71rem; font-weight: 750; white-space: nowrap; }
+.outputRow { display: flex; gap: .55rem; margin-top: .85rem; }
+.outputTextarea { min-width: 0; flex: 1; padding: .72rem .8rem; border: 1px solid #dce3ee; border-radius: 7px; outline: 0; color: #1b8c50; background: #fff; font-size: .82rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; resize: vertical; min-height: 120px; }
+.outputTextarea::placeholder { color: #9aa6b9; }
+.copyButton { display: grid; min-width: 76px; place-items: center; padding: .55rem .8rem; border: 1px solid #d9e1ed; border-radius: 7px; color: #31405d; background: #fff; font-size: .78rem; font-weight: 750; text-decoration: none; cursor: pointer; }
+.copyButton:hover { border-color: #b7c4fb; color: #4058ea; }
+.copyButton:disabled { pointer-events: none; opacity: .45; }
+.badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; margin: 1.05rem 0; }
+.badges span { padding: .65rem .55rem; border: 1px solid #edf0f5; border-radius: 8px; color: #596983; background: #fff; font-size: .72rem; font-weight: 650; text-align: center; }
+.badges span::first-letter { color: #4c62ef; }
+.howItWorks { padding-top: 1.05rem; border-top: 1px solid #edf0f4; }
+.howItWorks h2 { margin: 0 0 .85rem; color: #293750; font-size: .9rem; }
+.howItWorks ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.howItWorks li { display: flex; gap: .65rem; }
+.howItWorks li > b { display: grid; width: 24px; height: 24px; flex: 0 0 auto; place-items: center; border-radius: 7px; color: #5468ef; background: #eff2ff; font-size: .71rem; }
+.howItWorks strong, .howItWorks span { display: block; }
+.howItWorks strong { color: #34415a; font-size: .76rem; }
+.howItWorks span { margin-top: .2rem; color: #8290a5; font-size: .69rem; line-height: 1.4; }
+
+.contentSection { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #e2e8f0; }
+.sectionTitle { margin: 0 0 1.5rem 0; color: #1e293b; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em; }
+.sectionText { margin: 0 0 1.25rem 0; color: #64748b; font-size: 1rem; line-height: 1.7; }
+.sectionText strong { color: #1e293b; font-weight: 600; }
+.subsectionTitle { margin: 2rem 0 1rem 0; color: #1e293b; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
+.stepsList { margin: 0 0 2rem 0; padding-left: 1.5rem; color: #64748b; font-size: 1rem; }
+.stepsList li { margin-bottom: 1rem; line-height: 1.7; }
+.faqItem { margin-bottom: 1.5rem; padding: 1.5rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; }
+.faqQuestion { margin: 0 0 0.75rem 0; color: #1e293b; font-size: 1rem; font-weight: 600; }
+.faqAnswer { margin: 0; color: #64748b; font-size: 0.95rem; line-height: 1.6; }
+.exampleBox { margin-bottom: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; }
+.exampleLabel { margin: 0 0 0.5rem 0; color: #1e293b; font-size: 0.95rem; }
+.exampleText { margin: 0; color: #64748b; font-size: 0.95rem; font-style: italic; }
+.exampleNote { margin: 0.5rem 0 0 0; color: #059669; font-size: 0.85rem; }
+
+@media (max-width: 700px) {
+  :global(.siteShell:has(.page) footer) { display: block; }
+  .page { min-height: auto; padding: 1rem 0.8rem 2.5rem; }
+  .container { padding: 0 0.5rem; }
+  .card { padding: 1.5rem 1rem; border-radius: 12px; }
+  .intro h1 { font-size: clamp(1.5rem, 4vw, 1.8rem); }
+  .intro span { font-size: 0.85rem; }
+  .badges, .howItWorks ol { grid-template-columns: repeat(2, 1fr); }
+  .tool { gap: .4rem; }
+  .tool > label { font-size: .85rem; margin-bottom: .2rem; }
+  .textarea { padding: .7rem; font-size: .9rem; min-height: 70px; }
+  .generateButton { min-height: 46px; font-size: .85rem; }
+  .outputRow { flex-wrap: wrap; gap: .4rem; }
+  .outputRow textarea,
+  .outputRow .copyButton { flex-basis: 100%; }
+  .outputRow .copyButton { min-width: auto; width: 100%; margin-top: .4rem; padding: .35rem .8rem; font-size: .78rem; }
+  .howItWorks li { padding-bottom: .6rem; }
+  .contentSection { margin-top: 2.5rem; padding-top: 2rem; }
+}

@@ -1,65 +1,59 @@
-import Image from "next/image";
+import Link from "next/link";
+import styles from "./page.module.css";
+
+const tools = [
+  { name: "Drive Link Generator", description: "Convert any Google Drive link into a direct download link instantly.", href: "/tools/drive-link", icon: "↗", color: "blue" },
+  { name: "AI Caption & Hashtag Maker", description: "Generate engaging captions and trending hashtags for any platform.", href: "/tools/ai-caption", icon: "#", color: "green" },
+  { name: "Image Compressor", description: "Compress JPG, PNG, WebP images right in your browser. No uploads.", href: "/tools/image-compressor", icon: "▣", color: "purple" },
+  { name: "AI Cold Email Writer", description: "Write high-converting cold emails that get replies and close deals.", href: "/tools/ai-email", icon: "✉", color: "sky" },
+];
+
+const benefits = [
+  ["ϟ", "Blazing Fast", "Get things done in seconds, not minutes."],
+  ["♦", "100% Private", "Your data stays in your browser. Always."],
+  ["✦", "Completely Free", "No hidden costs. No signups."],
+  ["◎", "Works Everywhere", "Use on any device, any browser, anywhere."],
+];
+
+const stats = [["♟", "500K+", "Happy Users"], ["▤", "2M+", "Tasks Completed"], ["✓", "99.9%", "Success Rate"], ["▣", "0 MB", "Server Storage Used"]];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={styles.page}>
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <p className={styles.kicker}>✦ Your Daily Digital Shortcuts</p>
+          <h1>Your Daily<br />Digital Shortcuts.<span>Fast, Free, and Simple.</span></h1>
+          <p className={styles.lead}>SnapTools brings all the essential online tools you use every day into one fast, free, and simple platform.</p>
+          <div className={styles.heroActions}>
+            <Link className={styles.primaryButton} href="#tools">Explore Tools <span>→</span></Link>
+            <button className={styles.secondaryButton} type="button">★ Bookmark SnapTools</button>
+          </div>
+          <div className={styles.socialProof}><div className={styles.avatars}><span>R</span><span>S</span><span>A</span></div><p>Join <strong>100K+</strong> creators, freelancers,<br />and professionals.</p></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className={styles.deviceWrap} aria-label="SnapTools preview">
+          <div className={styles.glow} />
+          <div className={styles.laptop}>
+            <div className={styles.camera} />
+            <div className={styles.screen}>
+              <div className={styles.screenBrand}><b>ϟ</b> Snap<span>Tools</span></div>
+              <h2>All Tools. One Place.</h2><p>Fast, simple and 100% free to use.</p>
+              <div className={styles.previewGrid}>{tools.map((tool) => <div className={styles.previewCard} key={tool.name}><i className={styles[tool.color]}>{tool.icon}</i><div><b>{tool.name}</b><small>{tool.description}</small><em>→</em></div></div>)}</div>
+            </div>
+          </div>
+          <div className={styles.laptopBase} />
         </div>
-      </main>
+      </section>
+
+      <section className={styles.toolsSection} id="tools">
+        <div className={styles.searchBar}><span>⌕</span><input aria-label="Search tools" placeholder="Search any tool you need..." /><button type="button">Search</button></div>
+        <div className={styles.sectionHeading}><h2>▰ &nbsp; Our Core Tools</h2><p>Powerful tools to save you time and effort.</p></div>
+        <div className={styles.toolGrid}>{tools.map((tool) => <article className={styles.toolCard} key={tool.name}><div className={`${styles.toolIcon} ${styles[tool.color]}`}>{tool.icon}</div><h3 className={styles[tool.color]}>{tool.name}</h3><p>{tool.description}</p><Link className={`${styles.openTool} ${styles[tool.color]}`} href={tool.href}>Open Tool <span>→</span></Link></article>)}</div>
+      </section>
+
+      <section className={styles.benefits}>{benefits.map(([icon, title, text]) => <article key={title}><i>{icon}</i><div><h3>{title}</h3><p>{text}</p></div></article>)}</section>
+      <section className={styles.stats}>{stats.map(([icon, figure, label]) => <article key={figure}><i>{icon}</i><div><strong>{figure}</strong><span>{label}</span></div></article>)}</section>
+      <nav className={styles.mobileDock} aria-label="Mobile navigation"><Link href="/">⌂<span>Home</span></Link><Link href="#tools">▦<span>All Tools</span></Link><button type="button">☆<span>Favorites</span></button><Link href="/about">♙<span>About</span></Link></nav>
     </div>
   );
 }
