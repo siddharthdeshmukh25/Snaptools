@@ -2,17 +2,17 @@ import Link from "next/link";
 import styles from "./page.module.css";
 
 const tools = [
-  { name: "Drive Link Generator", description: "Convert any Google Drive link into a direct download link instantly.", href: "/tools/drive-link", icon: "↗", color: "blue" },
-  { name: "AI Caption & Hashtag Maker", description: "Generate engaging captions and trending hashtags for any platform.", href: "/tools/ai-caption", icon: "#", color: "green" },
-  { name: "Image Compressor", description: "Compress JPG, PNG, WebP images right in your browser. No uploads.", href: "/tools/image-compressor", icon: "▣", color: "purple" },
-  { name: "AI Cold Email Writer", description: "Write high-converting cold emails that get replies and close deals.", href: "/tools/ai-email", icon: "✉", color: "sky" },
+  { name: "Drive Link Generator", description: "Convert any Google Drive link into a direct download link instantly.", href: "/tools/drive-link", icon: "↗", color: "blue", tag: "FILE SHARING" },
+  { name: "AI Caption & Hashtag Maker", description: "Generate engaging captions and trending hashtags for any platform.", href: "/tools/ai-caption", icon: "#", color: "green", tag: "AI WRITING" },
+  { name: "Image Compressor", description: "Compress JPG, PNG, WebP images right in your browser. No uploads.", href: "/tools/image-compressor", icon: "▣", color: "purple", tag: "IMAGE TOOL" },
+  { name: "AI Cold Email Writer", description: "Write high-converting cold emails that get replies and close deals.", href: "/tools/ai-email", icon: "✉", color: "sky", tag: "AI WRITING" },
 ];
 
 const benefits = [
   ["ϟ", "Blazing Fast", "Get things done in seconds, not minutes."],
-  ["♦", "100% Private", "Your data stays in your browser. Always."],
+  ["♦", "Private", "Your data stays in your browser."],
   ["✦", "Completely Free", "No hidden costs. No signups."],
-  ["◎", "Works Everywhere", "Use on any device, any browser, anywhere."],
+  ["◎", "Works Everywhere", "Use on any device, anywhere."],
 ];
 
 const stats = [["♟", "500K+", "Happy Users"], ["▤", "2M+", "Tasks Completed"], ["✓", "99.9%", "Success Rate"], ["▣", "0 MB", "Server Storage Used"]];
@@ -48,12 +48,11 @@ export default function Home() {
       <section className={styles.toolsSection} id="tools">
         <div className={styles.searchBar}><span>⌕</span><input aria-label="Search tools" placeholder="Search any tool you need..." /><button type="button">Search</button></div>
         <div className={styles.sectionHeading}><h2>▰ &nbsp; Our Core Tools</h2><p>Powerful tools to save you time and effort.</p></div>
-        <div className={styles.toolGrid}>{tools.map((tool) => <article className={styles.toolCard} key={tool.name}><div className={`${styles.toolIcon} ${styles[tool.color]}`}>{tool.icon}</div><h3 className={styles[tool.color]}>{tool.name}</h3><p>{tool.description}</p><Link className={`${styles.openTool} ${styles[tool.color]}`} href={tool.href}>Open Tool <span>→</span></Link></article>)}</div>
+        <div className={styles.toolGrid}>{tools.map((tool, index) => <article className={styles.toolCard} key={tool.name}><div className={styles.cardTop}><span className={styles.toolNumber}>0{index + 1}</span><div className={`${styles.toolIcon} ${styles[tool.color]}`}>{tool.icon}</div></div><div className={styles.cardBody}><small>{tool.tag}</small><h3>{tool.name}</h3><p>{tool.description}</p></div><Link className={styles.openTool} href={tool.href}><span>Open tool</span><b aria-hidden="true">→</b></Link></article>)}</div>
       </section>
 
       <section className={styles.benefits}>{benefits.map(([icon, title, text]) => <article key={title}><i>{icon}</i><div><h3>{title}</h3><p>{text}</p></div></article>)}</section>
       <section className={styles.stats}>{stats.map(([icon, figure, label]) => <article key={figure}><i>{icon}</i><div><strong>{figure}</strong><span>{label}</span></div></article>)}</section>
-      <nav className={styles.mobileDock} aria-label="Mobile navigation"><Link href="/">⌂<span>Home</span></Link><Link href="#tools">▦<span>All Tools</span></Link><button type="button">☆<span>Favorites</span></button><Link href="/about">♙<span>About</span></Link></nav>
     </div>
   );
 }

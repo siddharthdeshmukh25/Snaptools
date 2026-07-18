@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./Navbar.module.css";
 
 const toolLinks = [
@@ -13,30 +14,29 @@ const toolLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const pathname = usePathname();
+  const activeClass = (href) => pathname === href ? styles.active : "";
+  const closeMenu = () => { setOpen(false); setToolsOpen(false); };
 
-  return (
-    <header className={styles.header}>
-      <nav className={styles.nav} aria-label="Main navigation">
-        <Link className={styles.logo} href="/" onClick={() => setOpen(false)}>
-          <i>✦</i> Snap<span>Tools</span>
-        </Link>
-        <div className={styles.links}>
-          <Link className={styles.active} href="/">Home</Link>
-          <div className={styles.toolsDropdown}>
-            <Link href="#tools">All Tools <span className={styles.chevron} aria-hidden="true" /></Link>
-            <div className={styles.dropdownMenu}>
-              <p>Explore tools</p>
-              {toolLinks.map(([name, href]) => <Link href={href} key={href}>{name}<span aria-hidden="true">→</span></Link>)}
-            </div>
-          </div>
-          <Link href="/about">About</Link><Link href="/blog">Blog</Link><Link href="/contact">Contact</Link>
+  return <header className={styles.header}>
+    <nav className={styles.nav} aria-label="Main navigation">
+      <Link className={styles.logo} href="/" onClick={closeMenu}><i>ϟ</i> Snap<span>Tools</span></Link>
+      <div className={styles.links}>
+        <Link className={activeClass("/")} href="/">Home</Link>
+        <div className={styles.toolsDropdown}>
+          <Link className={pathname.startsWith("/tools/") ? styles.active : ""} href="/#tools">All Tools <span className={styles.chevron} aria-hidden="true" /></Link>
+          <div className={styles.dropdownMenu}><p>Explore tools</p>{toolLinks.map(([name, href]) => <Link href={href} key={href}>{name}<span aria-hidden="true">→</span></Link>)}</div>
         </div>
-        <button className={styles.bookmark} type="button">★ <span>Bookmark</span></button>
-        <button className={`${styles.menu} ${open ? styles.menuOpen : ""}`} type="button" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}><b /><b /><b /></button>
-      </nav>
-      <div className={`${styles.mobile} ${open ? styles.open : ""}`}>
-        <Link href="/" onClick={() => setOpen(false)}>Home</Link><Link href="#tools" onClick={() => setOpen(false)}>All Tools</Link><Link href="/about" onClick={() => setOpen(false)}>About</Link><Link href="/blog" onClick={() => setOpen(false)}>Blog</Link><Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
+        <Link className={activeClass("/about")} href="/about">About</Link><Link className={activeClass("/blog")} href="/blog">Blog</Link><Link className={activeClass("/contact")} href="/contact">Contact</Link>
       </div>
-    </header>
-  );
+      <button className={`${styles.menu} ${open ? styles.menuOpen : ""}`} type="button" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}><b /><b /><b /></button>
+    </nav>
+    <div className={`${styles.mobile} ${open ? styles.open : ""}`}>
+      <Link className={activeClass("/")} href="/" onClick={closeMenu}>Home</Link>
+      <button className={styles.mobileToolsButton} type="button" aria-expanded={toolsOpen} onClick={() => setToolsOpen(!toolsOpen)}>All Tools <span className={`${styles.mobileChevron} ${toolsOpen ? styles.mobileChevronOpen : ""}`} aria-hidden="true" /></button>
+      <div className={`${styles.mobileToolList} ${toolsOpen ? styles.mobileToolListOpen : ""}`}>{toolLinks.map(([name, href]) => <Link href={href} key={href} onClick={closeMenu}><span>{name}</span><b aria-hidden="true">→</b></Link>)}</div>
+      <Link className={activeClass("/about")} href="/about" onClick={closeMenu}>About</Link><Link className={activeClass("/blog")} href="/blog" onClick={closeMenu}>Blog</Link><Link className={activeClass("/contact")} href="/contact" onClick={closeMenu}>Contact</Link>
+    </div>
+  </header>;
 }
